@@ -166,6 +166,7 @@ def main():
         read_timeout=120,
         max_pool_connections=20,
     )
+    
     s3 = boto3.client("s3", region_name="us-east-1", config=s3_config)
 
     obj_keys    = get_obj_key_list(s3)

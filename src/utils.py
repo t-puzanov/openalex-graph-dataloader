@@ -36,11 +36,14 @@ def encode_work_data(work):
     data = []
 
     data.append(work.get("publication_year"))
+    
     data.append(work.get("cited_by_count"))
+
     data.append([
         (extract_numeric_id(topic["id"]), topic["score"])
         for topic in work.get("topics", [])[:3]
     ])
+
     data.append([
         extract_numeric_id(work_id)
         for work_id in work["referenced_works"]
