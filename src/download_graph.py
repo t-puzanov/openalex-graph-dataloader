@@ -50,7 +50,7 @@ def stream_data(s3, obj_key, desc=""):
 def transform_data(iterator):
     for row in iterator:
         key   = extract_numeric_id(row["id"]).encode("utf-8")
-        value = encode_work_data(row)
+        value = utils.encode_work_data(row)
 
         if (row["type"] != "article"):
             continue
