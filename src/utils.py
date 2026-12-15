@@ -49,6 +49,8 @@ def encode_work_data(work):
         for work_id in work["referenced_works"]
     ])
 
+    data.append(work.get("type"))
+
     return orjson.dumps(data)
 
 def decode_work_data(blob):
@@ -58,5 +60,6 @@ def decode_work_data(blob):
         "publication_year": data[0],
         "cited_by_count":   data[1],
         "topics":           data[2],
-        "referenced_works": data[3]
+        "referenced_works": data[3],
+        "type":             data[4]
     }

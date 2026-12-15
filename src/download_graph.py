@@ -51,10 +51,6 @@ def transform_data(iterator):
     for row in iterator:
         key   = extract_numeric_id(row["id"]).encode("utf-8")
         value = utils.encode_work_data(row)
-
-        if (row["type"] != "article"):
-            continue
-        
         yield key, value
 
 
